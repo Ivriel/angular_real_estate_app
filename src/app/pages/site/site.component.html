@@ -1,0 +1,257 @@
+<div class="container">
+  <!-- FORM -->
+  @if (isFormView()) {
+  <div class="mt-4">
+    <h2 class="mb-4 text-center fw-bold">Property Management</h2>
+
+    <div class="card shadow-sm border-0">
+      <div class="card-header bg-light fw-semibold">
+        <div class="row">
+          <div class="col-6">
+            <h5>Create/Update property</h5>
+          </div>
+          <div class="col-6 text-end">
+            <button class="btn btn-sm btn-success" (click)="toggleView()">Go To List</button>
+          </div>
+        </div>
+
+      </div>
+      <div class="card-body">
+        <form>
+          <div class="row g-3">
+            <!-- Left column -->
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="location" class="form-label">Location</label>
+                <input type="text" id="location" [(ngModel)]="formObj.location" name="location" class="form-control"
+                  placeholder="Enter Location" />
+              </div>
+
+              <div class="mb-3">
+                <label for="city" class="form-label">City</label>
+                <input type="text" id="city" class="form-control" name="city" [(ngModel)]="formObj.city"
+                  placeholder="Enter City" />
+              </div>
+
+              <div class="mb-3">
+                <label for="state" class="form-label">State</label>
+                <input type="text" id="state" class="form-control" name="state" [(ngModel)]="formObj.state"
+                  placeholder="Enter State" />
+              </div>
+            </div>
+
+            <!-- Right column -->
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="siteTitle" class="form-label">Site Title</label>
+                <input type="text" #title="ngModel" required minlength="4" id="siteTitle"
+                  [(ngModel)]="formObj.siteTitle" name="siteTitle" class="form-control"
+                  placeholder="Enter Site Title" />
+                @if (title.touched) {
+                <div class="form-text text-danger">
+                  @if (title.errors?.['required']) {
+                  <span>This is Required</span>
+                  }
+                  @if(title.errors?.['minlength']){
+                  <span>Minimum 4 characters are required</span>
+                  }
+                </div>
+                }
+              </div>
+
+              <div class="mb-3">
+                <label for="propertyTypeId" class="form-label">Select Property Type</label>
+                <select name="propertyTypeId" id="propertyTypeId" class="form-select" [(ngModel)]="formObj.propertyTypeId">
+                  <option value="">Select Property Type</option>
+                  @for (item of propertyType$ | async ; track $index) {
+                  <option [value]="item.propertTypeId">{{item.propertyType}}</option>
+                  }
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label for="pincode" class="form-label">Pincode</label>
+                <input type="text" id="pincode" class="form-control" name="pincode" [(ngModel)]="formObj.pincode"
+                  placeholder="Enter Pincode" />
+              </div>
+
+              <div class="mb-3">
+                <label for="totalProperties" class="form-label">Total Properties</label>
+                <input type="number" id="totalProperties" class="form-control" name="totalProperties"
+                  [(ngModel)]="formObj.totalProperties" placeholder="Enter Total Properties" />
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <button type="submit" *ngIf="formObj.siteId ==0" (click)="onSave()" class="btn btn-primary">Save</button>
+            <button type="submit" *ngIf="formObj.siteId !==0" (click)="onUpdate()" class="btn btn-primary">Update</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  } @else {
+  <!-- Properties List -->
+  <div class="card shadow-sm border-0 mt-4">
+    <div class="card-header bg-danger fw-semibold">
+      <div class="row">
+        <div class="col-6">
+          <h5>Properties List</h5>
+        </div>
+        <div class="col-6 text-end">
+          <button class="btn btn-sm btn-success" (click)="toggleView()">Go To Form</button>
+        </div>
+      </div>
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-hover table-striped mb-0 align-middle">
+        <thead class="table-light">
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Site Title</th>
+            <th scope="col">Location</th>
+            <th scope="col">City</th>
+            <th scope="col">State</th>
+            <th scope="col">Pincode</th>
+            <th scope="col">Total Properties</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <ng-container *ngIf="gridData.length == 0">
+            <tr>
+              <td colspan="7" class="text-center">
+                <p>No Record Found</p>
+              </td>
+            </tr>
+          </ng-container>
+          <ng-container *ngIf="gridData.length !== 0">
+            <tr *ngFor="let data of gridData;let sr = index;">
+              <td>{{sr+1}}</td>
+              <td>{{data.siteTitle}}</td>
+              <td>{{data.location}}</td>
+              <td>{{data.city}}</td>
+              <td>{{data.state}}</td>
+              <td>{{data.pincode}}</td>
+              <td>{{data.totalProperties}}</td>
+              <td>
+                <button class="btn btn-warning btn-sm me-1" (click)="onEdit(data)">
+                  <i class="bi bi-pencil"></i> Edit
+                </button>
+                 <button class="btn btn-success btn-sm mx-2" (click)="openModal(data)">
+                  <i class="bi bi-pencil"></i> Properties
+                </button>
+                <button class="btn btn-danger btn-sm" (click)="onDelete(data)">
+                  <i class="bi bi-trash"></i> Delete
+                </button>
+              </td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  }
+</div>
+
+<!-- The Modal -->
+<div class="modal" #propertyModel>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h4 class="modal-title">Modal Heading</h4>
+        <button type="button" class="btn-close" (click)="closeModal()" data-bs-dismiss="modal"></button>
+      </div>
+
+      <!-- modal body -->
+  <div class="modal-body">
+    
+  <!-- FORM -->
+  <form [formGroup]="propertyForm">
+    <div class="row g-3">
+      <!-- Left Column -->
+      <div class="col-md-6">
+
+        <div class="mb-3">
+          <label for="facing" class="form-label">Facing</label>
+          <input type="text" id="facing" formControlName="facing" name="facing" class="form-control"
+            placeholder="Enter Facing (e.g., North, East)" />
+        </div>
+
+        <div class="mb-3">
+          <label for="rate" class="form-label">Rate</label>
+          <input type="text" id="rate" formControlName="rate" name="rate" class="form-control"
+            placeholder="Enter Rate (e.g., 5000 per sqft)" />
+        </div>
+      </div>
+
+      <!-- Right Column -->
+      <div class="col-md-6">
+        <div class="mb-3">
+          <label for="propertyNumber" class="form-label">Property Number</label>
+          <input type="text" id="propertyNumber" formControlName="propertyNo" name="propertyNumber"
+            class="form-control" placeholder="Enter Property Number" />
+        </div>
+
+        <div class="mb-3">
+          <label for="totalArea" class="form-label">Total Area</label>
+          <input type="text" id="totalArea" formControlName="totalArea" class="form-control"
+            placeholder="Enter Total Area (e.g., 1500 sqft)" />
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <button type="button" (click)="onSaveProperty()" class="btn btn-primary">
+        Save
+      </button>
+    </div>
+  </form>
+
+  <hr class="my-4">
+
+  <!-- TABLE -->
+  <h5 class="mb-3">Properties List</h5>
+  <table class="table table-striped table-hover align-middle">
+    <thead class="table-light">
+      <tr>
+        <th>Property Number</th>
+        <th>Facing</th>
+        <th>Total Area</th>
+        <th>Rate</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of propertyList; track $index) {
+        <tr>
+          <td>{{item.propertyNo}}</td>
+          <td>{{item.facing}}</td>
+          <td>{{item.totalArea}}</td>
+          <td>{{item.rate}}</td>
+          <td>
+            <button class="btn btn-warning btn-sm me-1">Edit</button>
+            <button class="btn btn-danger btn-sm">Delete</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
+
+
+
+      <!-- Modal footer -->
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" (click)="closeModal()" data-bs-dismiss="modal">Close</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>

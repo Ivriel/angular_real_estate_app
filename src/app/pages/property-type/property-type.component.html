@@ -1,0 +1,90 @@
+<div class="container-fluid mt-4">
+  <div class="row g-4">
+    <!-- TABEL -->
+    <div class="col-lg-8">
+      <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white fw-bold fs-5">
+          <i class="bi bi-building"></i> Properties List
+        </div>
+        <div class="card-body p-0">
+          <table class="table table-hover table-striped mb-0 align-middle">
+            <thead class="table-light">
+              <tr>
+                <th scope="col" style="width: 60px;">#</th>
+                <th scope="col">Property Type</th>
+                <th scope="col" style="width: 180px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of gridData; track $index; let i = $index) {
+              <tr>
+                <th scope="row">{{ i+1 }}</th>
+                <td class="fw-semibold">{{ item.propertyType }}</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary me-2" (click)="onEdit(item)">
+                    <i class="bi bi-pencil-square"></i> Edit
+                  </button>
+                  <button class="btn btn-sm btn-outline-danger" (click)="onDelete(item.propertTypeId)">
+                    <i class="bi bi-trash"></i> Delete
+                  </button>
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="col-lg-4">
+      <div class="card shadow-lg border-0">
+        <div class="card-header bg-success text-white fw-bold">
+          <i class="bi bi-plus-circle"></i> Add / Update Property
+        </div>
+        <div class="card-body">
+          <form [formGroup]="form">
+            <div class="mb-3">
+              <label for="propertyType" class="form-label">Property Type</label>
+              <input
+                type="text"
+                id="propertyType"
+                formControlName="propertyType"
+                class="form-control"
+                placeholder="Enter property type" />
+
+              @if (form.controls['propertyType'].touched) {
+                <div class="form-text text-danger">
+                  @if (form.controls['propertyType'].errors?.['required']) {
+                    <span>This is Required</span>
+                  }
+                  @if(form.controls['propertyType'].errors?.['minlength']){
+                    <span>Minimum 5 characters are required</span>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="d-grid">
+              @if(form.controls['propertTypeId'].value ==0) {
+                <button type="submit"
+                  (click)="onSave()"
+                  [disabled]="!form.valid"
+                  [ngClass]="form.valid ? 'btn btn-success':'btn btn-secondary'">
+                  <i class="bi bi-save"></i> Save
+                </button>
+              } @else {
+                <button type="submit"
+                  (click)="onUpdate()"
+                  [disabled]="!form.valid"
+                  [ngClass]="form.valid ? 'btn btn-warning':'btn btn-secondary'">
+                  <i class="bi bi-arrow-repeat"></i> Update
+                </button>
+              }
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

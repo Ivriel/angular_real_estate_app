@@ -1,0 +1,13 @@
+{
+    "/api": {
+        "target": "https://projectapi.gerasim.in",
+        "secure": false,
+        "changeOrigin": true,
+        "logLevel": "debug",
+        "timeout": 60000,
+        "proxyTimeout": 60000,
+        "headers": {
+            "Connection": "keep-alive"
+        }
+    }
+}

@@ -1,0 +1,166 @@
+<div class="d-flex" style="min-height: 100vh;">
+    <!-- Main Content -->
+    <div class="flex-grow-1 p-4">
+      <h3 class="fw-bold mb-4 text-center text-black">Site Properties Management</h3>
+  
+      <!-- Select Site -->
+      <div class="mb-5 d-flex justify-content-center">
+        <select class="form-select site-select w-50" [(ngModel)]="siteId" (change)="getProperties($event)">
+          <option [value]="0" disabled selected>Select a Site</option>
+          @for (site of sites$ | async; track $index) {
+            <option [value]=site.siteId>{{site.siteTitle}}</option>
+          }
+        </select>
+      </div>
+  
+      <!-- Properties Grid -->
+      <div class="row g-4">
+        <!-- KALAU ADA DATA -->
+        @for (item of propertyList; track $index) {
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+            <div class="card property-card shadow-sm border-0 h-100">
+              <div class="card-body text-center">
+                <h1 class="fw-bold mb-3">{{item.siteTitle}}</h1>
+                <h5 class="fw-semibold mb-3">{{item.propertyNo}}</h5>
+                <p class="mb-1">{{item.totalArea}} sqft, {{item.facing}} Facing</p>
+                <p class="fw-bold mb-3 rate">Rate: ₹{{item.rate}}/sqft</p>
+                @if (checkIfPropertyAvailable(item.propertyId).length > 0) {
+                    <h5>Booked By</h5>
+                    <ul>
+                        <li *ngFor="let booked of checkIfPropertyAvailable(item.propertyId)">
+                            {{booked.customerName}}
+                        </li>
+                    </ul>
+                    <button class="btn btn-sold">Sold</button>
+                } @else {
+                    <button class="btn btn-primary" (click)="openModal(item)">Book</button>
+                }
+              </div>
+            </div>
+          </div>
+        }
+        <!-- KALAU TIDAK ADA DATA -->
+        @empty {
+          <div class="col-12">
+            <div class="card">
+              <div class="card-body text-center">
+                <p class="mb-0">No properties found.</p>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+<!-- The Modal -->
+<div class="modal fade" id="modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+  
+        <!-- Modal Header -->
+        <div class="modal-header">
+          <h4 class="modal-title">Modal Heading</h4>
+          <button type="button" class="btn-close" (click)="closeModal()" data-bs-dismiss="modal"></button>
+        </div>
+  
+        <!-- Modal Body -->
+        <div class="modal-body">
+          <!-- FORM -->
+          <form [formGroup]="bookingForm">
+            <div class="row g-3">
+              <!-- Name -->
+              <div class="col-md-6">
+                <label class="form-label">Name</label>
+                <input type="text" formControlName="name" class="form-control"  name="name">
+              </div>
+  
+              <!-- Mobile -->
+              <div class="col-md-6">
+                <label class="form-label">Mobile</label>
+                <input type="text" formControlName="mobile" class="form-control"  name="mobile">
+              </div>
+  
+              <!-- Email -->
+              <div class="col-md-6">
+                <label class="form-label">Email</label>
+                <input type="email" formControlName="emailid" class="form-control"  name="email">
+              </div>
+  
+              <!-- Address -->
+              <div class="col-md-6">
+                <label class="form-label">Address</label>
+                <input type="text" formControlName="address" class="form-control"  name="address">
+              </div>
+  
+              <!-- Select Property -->
+              <!-- <div class="col-md-6">
+                <label class="form-label">Select Property</label>
+                <select class="form-select"  name="property">
+                  <option *ngFor="let p of propertyList" [value]="p.propertyNo">{{p.propertyNo}}</option>
+                </select>
+              </div> -->
+  
+              <!-- Booking Date -->
+              <div class="col-md-6">
+                <label class="form-label">Booking Date</label>
+                <input type="date" formControlName="bookindDate" class="form-control"  name="date">
+              </div>
+  
+              <!-- Booking Rate -->
+              <div class="col-md-6">
+                <label class="form-label">Booking Rate</label>
+                <input type="number" formControlName="bookingRate" class="form-control"  name="bookingRate">
+              </div>
+  
+              <!-- Total Amount -->
+              <div class="col-md-6">
+                <label class="form-label">Total Amount</label>
+                <input type="number" formControlName="totalAmount" class="form-control"  name="totalAmount">
+              </div>
+            </div>
+  
+            <div class="mt-4">
+              <button type="submit" class="btn btn-primary" (click)="doBooking()">Save</button>
+            </div>
+          </form>
+  
+          <hr class="my-4">
+  
+          <!-- TABLE (optional, nanti bisa isi data booking) -->
+          <!-- <div>
+            <table class="table table-bordered table-striped">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Mobile</th>
+                  <th>Email</th>
+                  <th>Property</th>
+                  <th>Booking Date</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Ivriel</td>
+                  <td>08123456789</td>
+                  <td>ivrielgmail.com</td>
+                  <td>Property 1</td>
+                  <td>2025-09-08</td>
+                  <td>100000</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+  
+        </div> -->
+  
+        <!-- Modal Footer -->
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" (click)="closeModal()" data-bs-dismiss="modal">Close</button>
+        </div>
+  
+      </div>
+    </div>
+  </div>
+  

@@ -1,0 +1,131 @@
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+  }
+  
+  h3 {
+    color: #fff;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+  
+  .site-select {
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+    border: 2px solid #fff;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+  }
+  
+  .site-select:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 0.25rem rgba(79,70,229,0.25);
+    background: #fff;
+  }
+  
+  .property-card {
+    border-radius: 20px;
+    transition: all 0.4s ease;
+    background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+    border: none;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .property-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #4f46e5, #7c3aed, #ec4899);
+  }
+  
+  .property-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  }
+  
+  .property-card .card-body {
+    padding: 1.5rem;
+  }
+  
+  .property-card h5 {
+    font-size: 1.4rem;
+    color: #1e293b;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .property-card p {
+    font-size: 0.95rem;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+  }
+  
+  .property-card .rate {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #059669;
+    background: rgba(5, 150, 105, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    display: inline-block;
+    margin: 0.5rem 0 1rem 0;
+  }
+  
+  .property-card .btn {
+    border-radius: 25px;
+    padding: 10px 24px;
+    font-weight: 600;
+    transition: 0.3s ease;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    border: none;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.85rem;
+  }
+  
+  .property-card .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+    background: linear-gradient(135deg, #3730a3, #6b21a8);
+  }
+  
+  @media (max-width: 576px) {
+    h3 {
+      font-size: 1.4rem;
+    }
+    .site-select {
+      width: 100% !important;
+    }
+  }
+
+  .property-card .btn-sold {
+    background: #ef4444; /* merah */
+    border-radius: 25px;
+    padding: 10px 24px;
+    font-weight: 600;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.85rem;
+  }
+  
+  .property-card .btn-sold:hover {
+    background: #dc2626;
+    transform: none; /* biar ga naik turun */
+    box-shadow: none;
+    cursor: not-allowed; /* biar keliatan disabled */
+  }
+  
